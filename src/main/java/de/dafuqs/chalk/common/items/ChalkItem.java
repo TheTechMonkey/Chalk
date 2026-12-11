@@ -54,7 +54,7 @@ public class ChalkItem extends Item {
 
 			if (world.isClientSide()) {
 				RandomSource random = world.getRandom();
-				if (Chalk.CONFIG.EmitParticles) {
+				if (Chalk.CONFIG.emitParticles) {
 					world.addParticle(ParticleTypes.POOF, markPosition.getX() + (0.5 * (random.nextFloat() + 0.4)), markPosition.getY() + 0.65, markPosition.getZ() + (0.5 * (random.nextFloat() + 0.4)), 0.0D, 0.005D, 0.0D);
 				}
 				return InteractionResult.SUCCESS;
@@ -70,7 +70,8 @@ public class ChalkItem extends Item {
 				if (player != null &&
 						!player.isCreative()) {
 					if (stack.getDamageValue() >= stack.getMaxDamage()) {
-						world.playSound(null, markPosition, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.5f, 1f);
+						final BlockPos breakSoundPosition = markPosition;
+						SoundEvents.GRAVEL.breakSound().ifPresent(breakSound -> world.playSound(null, breakSoundPosition, breakSound, SoundSource.BLOCKS, 0.5f, 1f));
 					}
 					stack.hurtAndBreak(1, player, context.getHand());
 				}

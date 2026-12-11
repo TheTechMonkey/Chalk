@@ -75,9 +75,9 @@ public class ChalkMarkBlock extends Block {
 	public void spawnDestroyParticles(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState state) {
 		RandomSource random = world.getRandom();
 		if (!world.isClientSide())
-			world.playSound(null, pos, SoundEvents.WART_BLOCK_HIT, SoundSource.BLOCKS, 0.5f, random.nextFloat() * 0.2f + 0.8f);
+			SoundEvents.WART_BLOCK.hitSound().ifPresent(hitSound -> world.playSound(null, pos, hitSound, SoundSource.BLOCKS, 0.5f, random.nextFloat() * 0.2f + 0.8f));
 		else {
-			if (Chalk.CONFIG.EmitParticles) {
+			if (Chalk.CONFIG.emitParticles) {
 				world.addParticle(ParticleTypes.CLOUD, pos.getX() + (0.5 * (random.nextFloat() + 0.15)), pos.getY() + 0.3, pos.getZ() + (0.5 * (random.nextFloat() + 0.15)), 0.0D, 0.0D, 0.0D);
 			}
 		}

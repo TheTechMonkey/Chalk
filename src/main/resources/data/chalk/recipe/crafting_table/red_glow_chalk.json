@@ -1,4 +1,4 @@
-﻿{
+{
   "type": "minecraft:crafting_shapeless",
   "group": "chalk:glow_chalk",
   "ingredients": [
@@ -9,13 +9,5 @@
   ],
   "result": {
     "id": "chalk:red_glow_chalk"
-  },
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "chalk-colorful-addon"
-      ]
-    }
-  ]
+  }
 }

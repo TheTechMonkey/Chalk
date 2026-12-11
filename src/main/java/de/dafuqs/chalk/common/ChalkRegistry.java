@@ -6,7 +6,6 @@ import de.dafuqs.chalk.common.items.ChalkItem;
 import de.dafuqs.chalk.common.items.GlowChalkItem;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +15,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.*;
@@ -46,21 +45,13 @@ public class ChalkRegistry {
 	
 	public static Map<DyeColor, ChalkRegistry.ChalkVariant> chalkVariants = new HashMap<>();
 
+	// Marks per chalk stick, normal and glow. The original Chalk used 64.
+	public static final int CHALK_USES = 256;
+
 	public static void init() {
-		boolean addonLoaded = FabricLoader.getInstance().isModLoaded("chalk-colorful-addon");
-		
-		/*
-		 * colored chalk variants are only added if the colorful addon is installed
-		 * this allows chalk to use the "chalk" mod to use the chalk namespace for all functionality
-		 * while still having it configurable / backwards compatible
-		 */
+		// All 16 colors are built in; the separate colorful addon is no longer needed.
 		for (Map.Entry<DyeColor, Integer> entry : dyeColors.entrySet()) {
-			DyeColor dyeColor = entry.getKey();
-			int color = entry.getValue();
-			
-			if (dyeColor.equals(DyeColor.WHITE) || addonLoaded) {
-				new ChalkRegistry.ChalkVariant(dyeColor, color);
-			}
+			new ChalkRegistry.ChalkVariant(entry.getKey(), entry.getValue());
 		}
 		
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(fabricItemGroupEntries -> {
@@ -96,10 +87,10 @@ public class ChalkRegistry {
 			ResourceKey<Item> glowItemKey = ResourceKey.create(Registries.ITEM, glowItemId);
 			ResourceKey<Block> glowBlockKey = ResourceKey.create(Registries.BLOCK, glowBlockId);
 			
-			this.chalkItem = new ChalkItem(new Item.Properties().setId(itemKey).stacksTo(1).durability(64), dyeColor);
-			this.chalkBlock = new ChalkMarkBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(blockKey).replaceable().noCollision().noOcclusion().sound(SoundType.GRAVEL).pushReaction(PushReaction.POPPED), dyeColor);
-			this.glowChalkItem = new GlowChalkItem(new Item.Properties().setId(glowItemKey).stacksTo(1).durability(64), dyeColor);
-			this.glowChalkBlock = new GlowChalkMarkBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(glowBlockKey).replaceable().noCollision().noOcclusion().sound(SoundType.GRAVEL).pushReaction(PushReaction.POPPED), dyeColor);
+			this.chalkItem = new ChalkItem(new Item.Properties().setId(itemKey).stacksTo(1).durability(CHALK_USES), dyeColor);
+			this.chalkBlock = new ChalkMarkBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(blockKey).replaceable().noCollision().noOcclusion().sound(BlockSoundSets.GRAVEL).pushReaction(PushReaction.POPPED), dyeColor);
+			this.glowChalkItem = new GlowChalkItem(new Item.Properties().setId(glowItemKey).stacksTo(1).durability(CHALK_USES), dyeColor);
+			this.glowChalkBlock = new GlowChalkMarkBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(glowBlockKey).replaceable().noCollision().noOcclusion().sound(BlockSoundSets.GRAVEL).pushReaction(PushReaction.POPPED), dyeColor);
 			
 			Registry.register(BuiltInRegistries.ITEM, itemId, chalkItem);
 			Registry.register(BuiltInRegistries.BLOCK, blockId, chalkBlock);

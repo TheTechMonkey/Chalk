@@ -1,25 +1,24 @@
 package de.dafuqs.chalk.common;
 
 import de.dafuqs.chalk.config.ChalkConfig;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Chalk implements ModInitializer {
 	
 	public static final String MOD_ID = "chalk";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	
 	public static ChalkConfig CONFIG;
 	
 	@Override
 	public void onInitialize() {
+		CONFIG = ChalkConfig.load();
 		ChalkRegistry.init();
-		
-		AutoConfig.register(ChalkConfig.class, JanksonConfigSerializer::new);
-		CONFIG = AutoConfig.getConfigHolder(ChalkConfig.class).getConfig();
 	}
 	
 	@Contract(value = "_ -> new", pure = true)

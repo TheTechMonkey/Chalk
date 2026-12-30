@@ -24,7 +24,8 @@ Install it on both the server and the clients. Remove Chalk Tweaks and the Color
 
 ## Adds
 
-- Chalk: shapeless, 2 Calcite. Add a dye for a color.
+- White Chalk: shapeless, 1 Calcite and 1 Bone Meal (2 Calcite make a Calcite Pillar in Minecraft 26.4).
+- Colored Chalk: shapeless, 2 Calcite and a dye.
 - Glow Chalk: shapeless, 2 Calcite and a Glow Ink Sac. Add a dye for a color.
 
 Mark the surface of any full block. Hitting a corner of a block draws an arrow pointing that way, hitting the center draws an X.

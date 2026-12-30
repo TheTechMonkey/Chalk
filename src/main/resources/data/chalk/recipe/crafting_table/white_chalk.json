@@ -3,7 +3,7 @@
   "group": "chalk:chalk",
   "ingredients": [
     "minecraft:calcite",
-    "minecraft:calcite"
+    "minecraft:bone_meal"
   ],
   "result": {
     "id": "chalk:white_chalk"
